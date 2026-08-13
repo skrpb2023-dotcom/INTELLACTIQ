@@ -1,0 +1,168 @@
+{
+  "entities": {
+    "subjects": {
+      "title": "Subjects",
+      "description": "Board examination subject categories",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "icon": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["id", "name", "icon", "description"]
+    },
+    "chapters": {
+      "title": "Chapters",
+      "description": "Chapter breakdown per subject",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["id", "subjectId", "title", "description"]
+    },
+    "mcqs": {
+      "title": "MCQs",
+      "description": "Multiple choice questions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "chapterId": { "type": "string" },
+        "question": { "type": "string" },
+        "options": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "correctAnswerIndex": { "type": "number" },
+        "explanation": { "type": "string" }
+      },
+      "required": ["id", "subjectId", "chapterId", "question", "options", "correctAnswerIndex"]
+    },
+    "laqs": {
+      "title": "LAQs",
+      "description": "Long answer questions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "chapterId": { "type": "string" },
+        "question": { "type": "string" },
+        "keyPoints": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "sampleAnswer": { "type": "string" }
+      },
+      "required": ["id", "subjectId", "chapterId", "question", "keyPoints", "sampleAnswer"]
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Application timer & mode settings",
+      "type": "object",
+      "properties": {
+        "timerDuration": { "type": "number" },
+        "isTimerEnabled": { "type": "boolean" },
+        "isAdminMode": { "type": "boolean" }
+      }
+    },
+    "student_sessions": {
+      "title": "Student Sessions",
+      "description": "Live tracking of student logins and status",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "deviceId": { "type": "string" },
+        "deviceInfo": { "type": "string" },
+        "loginTime": { "type": "string" },
+        "lastActiveTime": { "type": "string" },
+        "status": { "type": "string" },
+        "banned": { "type": "boolean" }
+      },
+      "required": ["id", "name", "loginTime", "status"]
+    },
+    "banned_students": {
+      "title": "Banned Students",
+      "description": "Blocked students list enforced across portals",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "deviceId": { "type": "string" },
+        "deviceInfo": { "type": "string" },
+        "bannedAt": { "type": "string" },
+        "reason": { "type": "string" }
+      },
+      "required": ["id", "bannedAt"]
+    },
+    "test_series_papers": {
+      "title": "Test Series Papers",
+      "description": "Admin uploaded question papers and solutions for test series",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "testName": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "totalMarks": { "type": "number" },
+        "testPaperUrl": { "type": "string" },
+        "testPaperFileName": { "type": "string" },
+        "testPaperFileType": { "type": "string" },
+        "solutionPaperUrl": { "type": "string" },
+        "solutionPaperFileName": { "type": "string" },
+        "solutionPaperFileType": { "type": "string" },
+        "solutionText": { "type": "string" },
+        "isSolutionPublished": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["id", "testName", "subjectId", "totalMarks", "testPaperUrl", "isSolutionPublished", "createdAt"]
+    },
+    "student_test_submissions": {
+      "title": "Student Test Submissions",
+      "description": "Student submitted answer sheets and admin/AI evaluated results",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "testId": { "type": "string" },
+        "testName": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentDeviceId": { "type": "string" },
+        "studentSessionId": { "type": "string" },
+        "answerSheetUrl": { "type": "string" },
+        "answerSheetFileType": { "type": "string" },
+        "submittedAt": { "type": "string" },
+        "status": { "type": "string" },
+        "evaluatedAnswerSheetUrl": { "type": "string" },
+        "scoreObtained": { "type": "number" },
+        "totalMarks": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "incorrectCount": { "type": "number" },
+        "adminFeedback": { "type": "string" },
+        "evaluatedAt": { "type": "string" },
+        "evaluatedBy": { "type": "string" },
+        "isResultPublished": { "type": "boolean" }
+      },
+      "required": ["id", "testId", "testName", "studentName", "answerSheetUrl", "submittedAt", "status", "isResultPublished"]
+    },
+    "student_accounts": {
+      "title": "Student Accounts",
+      "description": "Encrypted student credentials and progress history vault",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "passwordEncrypted": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "stats": { "type": "object" },
+        "doubts": { "type": "array" }
+      },
+      "required": ["username", "passwordEncrypted"]
+    }
+  }
+}

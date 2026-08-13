@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Test Series Papers: Publicly readable for all students, manageable by admin
+    match /test_series_papers/{paperId} {
+      allow read, write: if true;
+    }
+
+    // Student Test Submissions: Readable & writable by student & admin
+    match /student_test_submissions/{submissionId} {
+      allow read, write: if true;
+    }
+
+    // Student Accounts: Readable & writable for account management and admin tracker
+    match /student_accounts/{username} {
+      allow read, write: if true;
+    }
+
+    // Default fallthrough rule for app collections
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
+

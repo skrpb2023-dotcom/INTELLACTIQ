@@ -1,0 +1,6 @@
+{
+  "name": "INTELLACTIQ",
+  "description": "Class 10 Quiz and LAQ Practice Companion with Bengali questions, adjustable timers, a dedicated Study/LAQ mode, administrative controls, and doubt tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
